@@ -7,11 +7,11 @@ import re
 query = sys.argv[1].lower()
 alfred_results = []
 
-match = re.match('(\d+)([cfkr]$)', query)
+match = re.match('(\d+(?:\.\d+)?)([cfkr]$)', query)
 
 if(match != None):
 	groups = match.groups()
-	temp = (int(groups[0]))
+	temp = (float(groups[0]))
 	unit = (groups[1])
 	
 	if(unit == 'f'):
